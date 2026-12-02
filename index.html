@@ -3,128 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panna Sumakatora - Ambon</title>
+<title>PANNASU MAKATORA - Ambon</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#fff8f0;color:#333;padding-bottom:140px}
-.header{background:#8B4513;color:#fff;padding:20px;text-align:center}
-.header h1{margin:0;font-size:24px}.header p{margin:5px 0 0;opacity:.9}
-.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 0;position:sticky;top:0;background:#fff8f0;z-index:10}
-.cat{border:1px solid #8B4513;background:#fff;color:#8B4513;padding:8px 16px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold}
-.cat.active{background:#8B4513;color:#fff}
-.list{padding:12px;display:flex;flex-direction:column;gap:12px}
-.card{display:flex;gap:12px;background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);align-items:center}
-.img{font-size:42px;width:64px;height:64px;background:#fff0dd;border-radius:12px;display:flex;align-items:center;justify-content:center}
-.badge{font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold}
-.ready{background:#d4edda;color:#155724}.habis{background:#f8d7da;color:#721c24}
-.price{font-weight:bold;color:#8B4513;font-size:16px;margin:6px 0}
-.btn{background:#25D366;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%}
-.btn:disabled{background:#ccc;cursor:not-allowed}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #eee;padding:12px;box-shadow:0 -2px 10px rgba(0,0,0,.1)}
-.pay{display:flex;gap:8px;margin:8px 0}
-.pay label{flex:1;border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-size:13px}
-.pay input{display:none}.pay input:checked + span{font-weight:bold}.pay label:has(input:checked){border-color:#8B4513;background:#fff0dd}
-.wa{background:#25D366;color:#fff;border:none;padding:14px;border-radius:12px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}
-.note{font-size:11px;text-align:center;color:#888;margin-top:6px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#fff8f0;color:#333;padding-bottom:120px}
+header{background:#7a3b12;color:white;padding:20px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:24px;letter-spacing:1px}
+header p{margin:5px 0 0;font-size:13px;opacity:.9}
+.cat{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:76px;background:#fff8f0;z-index:9}
+.cat button{white-space:nowrap;border:1px solid #e0a37a;background:white;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+.cat button.active{background:#7a3b12;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);padding-bottom:10px}
+.card img{width:100%;height:130px;object-fit:cover;background:#ffe9d6}
+.card h3{margin:8px 10px 2px;font-size:14px}
+.card p{margin:0 10px;font-size:12px;color:#888}
+.price{margin:6px 10px;font-weight:bold;color:#7a3b12}
+.add{margin:0 10px;width:calc(100% - 20px);background:#ff7a1a;color:white;border:0;padding:9px;border-radius:10px;font-weight:bold;cursor:pointer}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -2px 10px rgba(0,0,0,.15);padding:12px}
+.cart-bar button{width:100%;background:#25D366;color:white;border:0;padding:13px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{background:white;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:18px;max-height:90vh;overflow:auto}
+.sheet h2{margin-top:0}
+label{font-size:13px;font-weight:bold;display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:5px;font-size:14px}
+.pay{display:flex;gap:8px;margin-top:6px}
+.pay button{flex:1;padding:11px;border:1px solid #ddd;background:white;border-radius:10px;font-weight:bold;cursor:pointer}
+.pay button.active{background:#7a3b12;color:white;border-color:#7a3b12}
+.qris-box{display:none;text-align:center;background:#f6fff8;border:1px dashed #25D366;padding:12px;border-radius:12px;margin-top:12px}
+.qris-box img{width:220px;max-width:100%;border-radius:10px}
+.close{float:right;border:0;background:#eee;width:32px;height:32px;border-radius:50%;cursor:pointer}
+.item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee;font-size:14px}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>🍰 Panna Sumakatora</h1>
-  <p>Homemade • Ambon, Maluku • Fresh Setiap Hari</p>
-  <p style="font-size:13px">WA: 0812-6014-3789</p>
+<header>
+<h1>🍰 PANNASU MAKATORA</h1>
+<p>Ambon - Manisnya Bikin Kangen | WA 0812-6014-3789</p>
+</header>
+
+<div class="cat" id="cats">
+<button class="active" onclick="filterCat('Semua',this)">Semua</button>
+<button onclick="filterCat('Cookies',this)">Cookies</button>
+<button onclick="filterCat('Dessert',this)">Dessert</button>
+<button onclick="filterCat('Brownies',this)">Brownies</button>
+<button onclick="filterCat('Snack',this)">Snack</button>
 </div>
 
-<div class="cats" id="cats">
-  <button class="cat active" onclick="filterCat('Semua',this)">Semua</button>
-  <button class="cat" onclick="filterCat('Cookies',this)">🍪 Cookies</button>
-  <button class="cat" onclick="filterCat('Dessert',this)">🍮 Dessert</button>
-  <button class="cat" onclick="filterCat('Brownies',this)">🍫 Brownies</button>
-  <button class="cat" onclick="filterCat('Snack',this)">🥨 Snack</button>
+<div class="grid" id="grid"></div>
+
+<div class="cart-bar">
+<div id="cartInfo" style="font-size:13px;margin-bottom:8px;text-align:center">Keranjang masih kosong</div>
+<button onclick="openCheckout()">🛒 Checkout via WhatsApp</button>
 </div>
 
-<div class="list" id="list"></div>
+<div class="modal" id="modal">
+<div class="sheet">
+<button class="close" onclick="closeCheckout()">X</button>
+<h2>Checkout - PANNASU MAKATORA</h2>
+<div id="checkoutItems"></div>
+<div style="display:flex;justify-content:space-between;font-weight:bold;margin-top:10px"><span>Total</span><span id="totalText">Rp 0</span></div>
 
-<div class="cart">
-  <div style="display:flex;justify-content:space-between"><b>🛒 Keranjang</b><b id="total">Rp 0</b></div>
-  <div id="cartItems" style="font-size:13px;margin:6px 0;color:#555">Belum ada produk</div>
-  <b style="font-size:13px">Pilih Pembayaran:</b>
-  <div class="pay">
-    <label><input type="radio" name="pay" value="QRIS" checked><span>📷 QRIS</span></label>
-    <label><input type="radio" name="pay" value="Transfer Bank"><span>🏦 Transfer</span></label>
-  </div>
-  <button class="wa" onclick="checkout()">Pesan via WhatsApp</button>
-  <div class="note">Setelah pesan, Admin akan kirim QRIS / No. Rekening</div>
+<label>Nama Pemesan *</label>
+<input id="nama" placeholder="Contoh: Adon - Ambon">
+
+<label>Alamat Lengkap *</label>
+<textarea id="alamat" rows="2" placeholder="Contoh: Jl. Pattimura No. 12, Ambon, Maluku"></textarea>
+
+<label>No. HP / WA *</label>
+<input id="hp" placeholder="Contoh: 0812xxxxxxx">
+
+<label>Pilih Pembayaran *</label>
+<div class="pay">
+<button id="btnQRIS" onclick="setPay('QRIS')">QRIS</button>
+<button id="btnTransfer" onclick="setPay('Transfer')">Transfer</button>
+</div>
+
+<div class="qris-box" id="qrisBox">
+<p style="margin:0 0 8px;font-weight:bold">Scan QRIS PANNASU MAKATORA</p>
+<!-- GANTI src di bawah ini dengan link foto QRIS kamu kalau ada -->
+<img src="https://via.placeholder.com/300x300?text=QRIS+PANNASU+MAKATORA" alt="QRIS PANNASU MAKATORA">
+<p style="font-size:12px">Setelah transfer, kirim bukti ke WA ya.</p>
+</div>
+
+<label>Catatan (Opsional)</label>
+<input id="catatan" placeholder="Contoh: Tanpa kacang, tolong antar jam 5 sore">
+
+<button onclick="kirimWA()" style="width:100%;background:#25D366;color:white;border:0;padding:14px;border-radius:12px;font-weight:bold;margin-top:16px;font-size:16px">Kirim Pesanan ke WhatsApp</button>
+</div>
 </div>
 
 <script>
-// ============================================================
-// ===== ATUR STOK DI SINI SAJA =====
-// true = READY, false = SOLD OUT
-// ============================================================
-const STOK = {
-  "Klapertart Kecil": true,
-  "Klapertart Besar": true,
-  "Choco Cheese Puding": true,
-  "Cookies Coklat": true,
-  "Brownies Nyoklat": false,
-};
-
-const PRODUK = [
-  {nama:"Klapertart Kecil", kat:"Dessert", emoji:"🥥", desc:"200ml • Kelapa muda creamy", harga:20000},
-  {nama:"Klapertart Besar", kat:"Dessert", emoji:"🥥", desc:"500ml • Untuk keluarga", harga:45000},
-  {nama:"Choco Cheese Puding", kat:"Dessert", emoji:"🍮", desc:"250ml • Coklat lumer + keju creamy", harga:25000},
-  {nama:"Cookies Coklat", kat:"Cookies", emoji:"🍪", desc:"1 box isi 6 pcs • Renyah, coklat lumer", harga:30000},
-  {nama:"Brownies Nyoklat", kat:"Brownies", emoji:"🍫", desc:"1 loyang • Nyoklat banget", harga:35000},
+const products=[
+{name:"Cookies Coklat",cat:"Cookies",price:30000,img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600"},
+{name:"Klapertart Kecil",cat:"Dessert",price:25000,img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600"},
+{name:"Klapertart Besar",cat:"Dessert",price:85000,img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"},
+{name:"Choco Cheese Puding",cat:"Dessert",price:35000,img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"},
+{name:"Brownies Panggang",cat:"Brownies",price:40000,img:"https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600"},
+{name:"Snack Box Hemat",cat:"Snack",price:50000,img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600"},
 ];
-
-let cart = [];
-let aktifKat = "Semua";
-
+let cart={};
+let payMethod="QRIS";
+let currentCat="Semua";
+function formatRp(n){return "Rp "+n.toLocaleString("id-ID")}
 function render(){
-  const list = document.getElementById('list');
-  list.innerHTML = "";
-  PRODUK.filter(p => aktifKat==="Semua" || p.kat===aktifKat).forEach(p=>{
-    const ready = STOK[p.nama] !== false;
-    list.innerHTML += `
-    <div class="card" style="${ready?'':'opacity:.6'}">
-      <div class="img">${p.emoji}</div>
-      <div style="flex:1">
-        <b style="font-size:17px">${p.nama}</b><br>
-        <small>${p.desc}</small><br>
-        <span class="badge ${ready?'ready':'habis'}">${ready?'● READY':'● SOLD OUT'}</span>
-        <div class="price">Rp ${p.harga.toLocaleString('id-ID')}</div>
-        <button class="btn" ${ready?'':'disabled'} onclick="add('${p.nama}',${p.harga})">${ready?'+ Keranjang':'HABIS'}</button>
-      </div>
-    </div>`;
-  });
+let html="";
+products.filter(p=>currentCat==="Semua"||p.cat===currentCat).forEach((p,i)=>{
+let idx=products.indexOf(p);
+html+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.cat}</p><div class="price">${formatRp(p.price)}</div><button class="add" onclick="addCart(${idx})">+ Tambah</button></div>`;
+});
+document.getElementById("grid").innerHTML=html;
+updateCartInfo();
 }
-function filterCat(k,el){
-  aktifKat=k;
-  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active');
-  render();
+function filterCat(c,el){
+currentCat=c;
+document.querySelectorAll(".cat button").forEach(b=>b.classList.remove("active"));
+el.classList.add("active");
+render();
 }
-function add(nama,harga){
-  cart.push({nama,harga});
-  updateCart();
+function addCart(i){
+cart[i]=(cart[i]||0)+1;
+updateCartInfo();
+alert(products[i].name+" ditambahkan!");
 }
-function updateCart(){
-  let total=0, txt="";
-  cart.forEach(c=>{total+=c.harga; txt+=`• ${c.nama} - Rp ${c.harga.toLocaleString('id-ID')}<br>`});
-  document.getElementById('cartItems').innerHTML = cart.length? txt : "Belum ada produk";
-  document.getElementById('total').innerText = "Rp " + total.toLocaleString('id-ID');
+function updateCartInfo(){
+let count=0,total=0;
+for(let k in cart){count+=cart[k];total+=cart[k]*products[k].price}
+document.getElementById("cartInfo").innerText=count===0?"Keranjang masih kosong":count+" item | Total "+formatRp(total);
 }
-function checkout(){
-  if(!cart.length){alert("Keranjang masih kosong!"); return;}
-  let pay = document.querySelector('input[name="pay"]:checked').value;
-  let total = cart.reduce((a,b)=>a+b.harga,0);
-  let pesan = `Halo Panna Sumakatora! Saya mau pesan:%0A`;
-  cart.forEach(c=> pesan += `- ${c.nama} - Rp ${c.harga.toLocaleString('id-ID')}%0A`);
-  pesan += `%0ATotal: Rp ${total.toLocaleString('id-ID')}%0APembayaran: ${pay}%0A%0AMohon info ${pay==="QRIS"?"QRIS-nya":"No. Rekening-nya"} ya, terima kasih!`;
-  window.open(`https://wa.me/6281260143789?text=${pesan}`,'_blank');
+function openCheckout(){
+if(Object.keys(cart).length===0){alert("Keranjang masih kosong, pilih produk dulu ya.");return;}
+let html="";
+let total=0;
+for(let k in cart){
+let sub=cart[k]*products[k].price;total+=sub;
+html+=`<div class="item"><span>${cart[k]}x ${products[k].name}</span><b>${formatRp(sub)}</b></div>`;
+}
+document.getElementById("checkoutItems").innerHTML=html;
+document.getElementById("totalText").innerText=formatRp(total);
+setPay(payMethod);
+document.getElementById("modal").classList.add("open");
+}
+function closeCheckout(){document.getElementById("modal").classList.remove("open")}
+function setPay(m){
+payMethod=m;
+document.getElementById("btnQRIS").classList.toggle("active",m==="QRIS");
+document.getElementById("btnTransfer").classList.toggle("active",m==="Transfer");
+document.getElementById("qrisBox").style.display=m==="QRIS"?"block":"none";
+}
+function kirimWA(){
+let nama=document.getElementById("nama").value.trim();
+let alamat=document.getElementById("alamat").value.trim();
+let hp=document.getElementById("hp").value.trim();
+let catatan=document.getElementById("catatan").value.trim();
+if(!nama){alert("Isi Nama Pemesan dulu ya.");return;}
+if(!alamat){alert("Isi Alamat Lengkap dulu ya.");return;}
+if(!hp){alert("Isi No. HP / WA dulu ya.");return;}
+let pesan="Halo PANNASU MAKATORA! Saya mau pesan:%0A";
+let total=0;
+for(let k in cart){
+let sub=cart[k]*products[k].price;total+=sub;
+pesan+=`- ${products[k].name} (${cart[k]}x) - ${formatRp(sub)}%0A`;
+}
+pesan+=`%0A Total: ${formatRp(total)}%0A Pembayaran: ${payMethod}%0A%0A`;
+pesan+=`Nama Pemesan: ${nama}%0A`;
+pesan+=`Alamat: ${alamat}%0A`;
+pesan+=`No. HP: ${hp}%0A`;
+if(catatan) pesan+=`Catatan: ${catatan}%0A`;
+pesan+=`%0A Mohon info ${payMethod}-nya ya, terima kasih!`;
+window.open("https://wa.me/6281260143789?text="+pesan,"_blank");
 }
 render();
+setPay("QRIS");
 </script>
 </body>
 </html>
